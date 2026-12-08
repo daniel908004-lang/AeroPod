@@ -1,36 +1,61 @@
-# AeroPod — Para Pastelito ✦
+# 🎧 AeroPod
 
-Reproductor de música de escritorio ultraligero construido con **Rust + Tauri v2** y frontend puro en **HTML, CSS y Vanilla JS** con estética **Frutiger Aero (2010–2012)** y modo **Mini-iPod flotante** (`always-on-top`).
+Un reproductor de música de escritorio ligero y nostálgico inspirado en la estética **Frutiger Aero (2010–2012)** y los reproductores portátiles clásicos, construido con **Rust** y **Tauri v2**.
 
-## Características implementadas
+Diseñado especialmente para **Pastelito** ✨
 
-- **Estética Frutiger Aero**: Ventana sin bordes con transparencias glossy, degradados aqua/azul cielo/verde lima, barra de título personalizada y visualizador de audio clásico de 24 bandas en tiempo real (`Barras Cristal`, `Onda Aurora`, `Burbujas Aero`).
-- **Modo Mini-iPod flotante**: Botón `📱 Mini-iPod` que minimiza la ventana principal a un widget transparente `always-on-top` con **Click Wheel** funcional (clic por sectores, scroll del mouse y arrastre circular) y **4 modelos**:
-  - `iPod Classic (6ta Gen)` — Plateado / Negro
-  - `iPod Nano 3ra Gen ("Gordito")` — Azul Aqua / Rosa
-  - `iPod Nano 5ta Gen (Alargado)` — Verde Lima / Morado
-  - `iPod Touch 4ta Gen` — Pantalla táctil con botón Home físico
-- **Estampitas de My Little Pony (MLP)**: Bandeja lateral arrastrable para pegar, rotar y escalar stickers sobre el marco Aero o la carcasa del iPod, con `pointer-events` inteligentes para no bloquear la rueda y persistencia local en `stickers.json` (`app_data_dir`).
-- **Motor de audio local en Rust**: `rodio` + `lofty` + `rfd` para seleccionar carpetas/archivos locales, leer metadatos y carátulas incrustadas, y reproducir `MP3`, `FLAC`, `WAV` y `OGG` con mínimo consumo de RAM/CPU.
-- **Arquitectura modular para streaming**: Módulos en `src/js/streaming/` listos para conectar **Spotify (Web Playback SDK)** y **Apple Music (MusicKit JS)**.
+---
 
-## Requisitos previos para compilar y ejecutar
+## ✨ Características principales
 
-En Windows necesitas tener instalados:
-1. **Rust** (`rustup` / `cargo`): https://rustup.rs/
-2. **Node.js LTS** (`npm`): https://nodejs.org/
-3. **Microsoft C++ Build Tools** (Visual Studio 2022 Build Tools con la carga de trabajo *Desktop development with C++*).
-4. **WebView2 Runtime** (incluido en Windows 10/11).
+* **Estética Frutiger Aero:** Interfaz cristalina con brillos, transparencias y controles clásicos de la era Windows 7 / iOS 4.
+* **Modo Mini-iPod flotante:** Cambia entre distintas generaciones de carcasas clásicas (**iPod Classic**, **iPod Nano 3G/5G** y **iPod Touch 4G**) con rueda táctil funcional y barra superior auto-ocultable.
+* **Calcomanías personalizables:** Decora tu reproductor arrastrando stickers de *My Little Pony* directamente sobre la carcasa.
+* **Descargador integrado (Todo en uno):** Descarga canciones individuales o playlists completas desde YouTube / YouTube Music directamente a tu carpeta `Música` en formato `.mp3` con carátulas y metadatos incrustados automáticamente (sin necesidad de instalar programas externos).
+* **Biblioteca local automática:** Lee tu carpeta `Música` al instante, mostrando portadas de álbumes, artistas y duración.
 
-## Ejecución
+---
 
-```powershell
+## 📥 Instalación (Para Windows)
+
+1. Ve a la sección **[Releases](https://github.com/daniel908004-lang/AeroPod/releases)** en la columna derecha de este repositorio.
+2. Descarga el archivo instalador **`AeroPod_0.1.0_x64-setup.exe`**.
+3. Ejecuta el instalador y sigue los pasos en pantalla *(si Windows SmartScreen muestra un aviso por ser una app independiente, haz clic en **"Más información"** -> **"Ejecutar de todas formas"**)*.
+4. ¡Listo! Abre **AeroPod** desde tu menú Inicio o escritorio.
+
+---
+
+## 🎵 Cómo descargar música con carátulas
+
+1. Abre **AeroPod** y haz clic en el botón de **Descargar** en la vista principal.
+2. Pega el enlace de una canción o playlist de **YouTube** o **YouTube Music** *(tip: los enlaces de YouTube Music descargan las portadas cuadradas oficiales del álbum)*.
+3. Presiona **Descargar** y espera a que la barra de progreso termine.
+4. Las canciones se guardarán automáticamente en tu carpeta `Música` y aparecerán listas en tu biblioteca con su portada y artista.
+
+---
+
+## 🛠️ Stack Tecnológico & Desarrollo Local
+
+* **Core / Backend:** Rust + Tauri v2
+* **Frontend:** HTML / CSS / JavaScript (Vite)
+* **Procesamiento de audio y metadatos:** `yt-dlp` y `ffmpeg` empaquetados como *sidecars* nativos.
+
+### Compilar desde el código fuente
+
+Si deseas modificar o compilar el proyecto manualmente:
+
+```bash
+# 1. Clonar el repositorio
+git clone [https://github.com/daniel908004-lang/AeroPod.git](https://github.com/daniel908004-lang/AeroPod.git)
+cd AeroPod
+
+# 2. Instalar dependencias del frontend
 npm install
-npm run dev
-```
 
-Para generar el ejecutable/instalador ultraligero de producción:
+# 3. Colocar los binarios sidecar en src-tauri/binaries/
+# - yt-dlp-x86_64-pc-windows-msvc.exe
+# - ffmpeg-x86_64-pc-windows-msvc.exe
 
-```powershell
-npm run build
-```
+# 4. Ejecutar en modo desarrollo o compilar instalador
+npm run tauri dev
+npm run tauri build
