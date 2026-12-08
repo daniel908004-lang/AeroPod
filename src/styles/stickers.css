@@ -1,0 +1,109 @@
+/* ===== MLP Stickers Palette & Smart Overlay ===== */
+.sticker-palette-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 8px 6px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(226, 247, 255, 0.75));
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 3px 8px rgba(0, 88, 145, 0.14);
+  cursor: grab;
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+
+.sticker-palette-item:hover {
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 6px 14px rgba(0, 130, 210, 0.24);
+}
+
+.sticker-palette-item svg {
+  width: 44px;
+  height: 44px;
+  pointer-events: none;
+}
+
+.sticker-palette-label {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #0b4166;
+  text-align: center;
+}
+
+/* Overlay layers NEVER capture clicks by default */
+.sticker-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 15;
+  overflow: visible;
+}
+
+.ipod-sticker-layer {
+  border-radius: inherit;
+}
+
+/* Placed stickers have smart pointer-events:
+   - Only interactive when unlocked AND not blocking the Click Wheel / Home button */
+.placed-sticker {
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  transform-origin: center center;
+  pointer-events: auto;
+  cursor: grab;
+  filter: drop-shadow(0 3px 5px rgba(0, 42, 82, 0.32));
+  transition: filter 0.15s ease;
+}
+
+.placed-sticker svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+
+.placed-sticker.is-selected {
+  outline: 2px dashed #00c6ff;
+  outline-offset: 3px;
+  border-radius: 10px;
+}
+
+/* When locked OR in Mini-iPod mode OR intersecting the Click Wheel zone,
+   pass clicks straight through so the Click Wheel & Home button always work! */
+body.stickers-locked .placed-sticker,
+body.mini-mode .placed-sticker,
+.placed-sticker.pass-through-wheel {
+  pointer-events: none !important;
+}
+
+/* Floating Sticker Inspector */
+.sticker-inspector {
+  position: fixed;
+  z-index: 90;
+  display: flex;
+  gap: 4px;
+  padding: 5px 8px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(202, 243, 255, 0.94));
+  border: 1.5px solid #fff;
+  box-shadow: 0 8px 20px rgba(0, 62, 110, 0.3);
+}
+
+.sticker-inspector button {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 150, 220, 0.3);
+  background: linear-gradient(180deg, #ffffff, #d1f2ff);
+  color: #083d62;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.sticker-inspector button.danger {
+  color: #fff;
+  background: linear-gradient(180deg, #ff7a8d, #df2240);
+}

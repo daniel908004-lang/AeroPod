@@ -1,0 +1,12 @@
+# Dependencies & build artifacts
+node_modules/
+src-tauri/target/
+dist/
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
+
+src-tauri/binaries/*.exe

@@ -1,0 +1,19 @@
+{
+  "name": "aeropod",
+  "version": "0.1.0",
+  "description": "AeroPod para Pastelito - Reproductor ultraligero Frutiger Aero con Mini-iPod flotante",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tauri dev",
+    "build": "tauri build",
+    "tauri": "tauri"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2.13.0",
+    "@tauri-apps/plugin-opener": "^2.5.0"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.12.6"
+  }
+}

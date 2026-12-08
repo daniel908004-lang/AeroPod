@@ -1,0 +1,438 @@
+/* ===== Shared iPod Stage & 4 Generations ===== */
+.ipod-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.ipod-chassis {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 14px 18px;
+  border-radius: 22px;
+  border: 1.5px solid rgba(255, 255, 255, 0.88);
+  box-shadow:
+    0 14px 28px rgba(0, 48, 86, 0.34),
+    inset 0 2px 3px rgba(255, 255, 255, 0.95),
+    inset 0 -3px 8px rgba(0, 0, 0, 0.22);
+  overflow: visible;
+  transition: all 0.22s ease;
+}
+
+.ipod-gloss-sheen {
+  position: absolute;
+  inset: 2px;
+  border-radius: 20px;
+  pointer-events: none;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0.05) 45%, transparent 60%);
+}
+
+.ipod-camera-dot {
+  display: none;
+}
+
+/* ----- Model 1: iPod Classic 6ta Gen (Silver / Black) ----- */
+.ipod-stage[data-model="classic-6g"] .ipod-chassis {
+  width: 214px;
+  height: 356px;
+  border-radius: 20px;
+}
+
+.ipod-stage[data-model="classic-6g"][data-color="silver"] .ipod-chassis {
+  background: linear-gradient(160deg, #f3f6f9 0%, #d2dae1 48%, #b6c2cc 100%);
+}
+
+.ipod-stage[data-model="classic-6g"][data-color="black"] .ipod-chassis {
+  background: linear-gradient(160deg, #434952 0%, #242930 50%, #15181d 100%);
+  border-color: rgba(175, 195, 215, 0.45);
+}
+
+/* ----- Model 2: iPod Nano 3ra Gen "Gordito" (Aqua / Rosa) ----- */
+.ipod-stage[data-model="nano-3g"] .ipod-chassis {
+  width: 226px;
+  height: 274px;
+  padding: 13px 14px 14px;
+  border-radius: 20px;
+}
+
+.ipod-stage[data-model="nano-3g"] .ipod-screen {
+  height: 112px;
+}
+
+.ipod-stage[data-model="nano-3g"] .click-wheel {
+  width: 116px;
+  height: 116px;
+}
+
+.ipod-stage[data-model="nano-3g"][data-color="aqua"] .ipod-chassis {
+  background: linear-gradient(160deg, #9cf4ff 0%, #20cfff 48%, #009cd9 100%);
+}
+
+.ipod-stage[data-model="nano-3g"][data-color="pink"] .ipod-chassis {
+  background: linear-gradient(160deg, #ffd1ea 0%, #ff7ec2 50%, #e6499d 100%);
+}
+
+/* ----- Model 3: iPod Nano 5ta Gen Alargado (Verde Lima / Morado) ----- */
+.ipod-stage[data-model="nano-5g"] .ipod-chassis {
+  width: 168px;
+  height: 374px;
+  padding: 14px 11px 16px;
+  border-radius: 18px;
+}
+
+.ipod-stage[data-model="nano-5g"] .ipod-screen {
+  height: 162px;
+}
+
+.ipod-stage[data-model="nano-5g"] .click-wheel {
+  width: 122px;
+  height: 122px;
+}
+
+.ipod-stage[data-model="nano-5g"][data-color="lime"] .ipod-chassis {
+  background: linear-gradient(160deg, #d7ff99 0%, #86ef2a 50%, #4ec400 100%);
+}
+
+.ipod-stage[data-model="nano-5g"][data-color="purple"] .ipod-chassis {
+  background: linear-gradient(160deg, #e5b8ff 0%, #a55eea 50%, #7134c7 100%);
+}
+
+/* ----- Model 4: iPod Touch 4ta Gen (Pantalla táctil + Botón Home) ----- */
+.ipod-stage[data-model="touch-4g"] .ipod-chassis {
+  width: 218px;
+  height: 396px;
+  padding: 26px 12px 14px;
+  border-radius: 28px;
+  background: linear-gradient(165deg, #2d323b 0%, #14171d 55%, #0b0d10 100%);
+  border: 2px solid rgba(210, 228, 244, 0.6);
+}
+
+.ipod-stage[data-model="touch-4g"] .ipod-camera-dot {
+  display: block;
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #4678b8, #070b14);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.ipod-stage[data-model="touch-4g"] .ipod-screen {
+  flex: 1;
+  width: 100%;
+  margin-bottom: 10px;
+  border-radius: 10px;
+}
+
+.ipod-stage[data-model="touch-4g"] .click-wheel-zone {
+  display: none;
+}
+
+.ipod-stage[data-model="touch-4g"] .ipod-home-zone {
+  display: flex;
+}
+
+.ipod-stage[data-model="touch-4g"] .touch-controls-bar {
+  display: flex;
+}
+
+/* ===== iPod Screen (LCD / Touch) ===== */
+.ipod-screen {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 142px;
+  border-radius: 9px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, #ffffff 0%, #e7f6ff 100%);
+  border: 2px solid rgba(15, 28, 42, 0.85);
+  box-shadow: inset 0 2px 6px rgba(0, 60, 110, 0.16);
+}
+
+.lcd-statusbar {
+  height: 20px;
+  padding: 0 7px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 10px;
+  font-weight: 800;
+  color: #0b3a5b;
+  background: linear-gradient(180deg, #eef9ff 0%, #bde6ff 100%);
+  border-bottom: 1px solid #96cdec;
+}
+
+.lcd-status-right {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.lcd-battery {
+  width: 16px;
+  height: 8px;
+  border: 1px solid #0b3a5b;
+  border-radius: 2px;
+  padding: 1px;
+  display: flex;
+}
+
+.lcd-battery span {
+  width: 85%;
+  height: 100%;
+  background: linear-gradient(180deg, #8df854, #2dbb00);
+}
+
+.lcd-view {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 5px 6px;
+  overflow: hidden;
+}
+
+.lcd-menu-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.lcd-menu-list::-webkit-scrollbar {
+  width: 3px;
+}
+
+.lcd-menu-list li {
+  padding: 4px 7px;
+  font-size: 11px;
+  font-weight: 700;
+  border-radius: 5px;
+  color: #0a3452;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: flex;
+  justify-content: space-between;
+  cursor: pointer;
+}
+
+.lcd-menu-list li.is-selected {
+  color: #ffffff;
+  background: linear-gradient(180deg, #42c9ff 0%, #0082d4 100%);
+}
+
+/* LCD Now Playing */
+.lcd-now-top {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  flex: 1;
+  min-height: 0;
+}
+
+.lcd-art-box {
+  width: 52px;
+  height: 52px;
+  border-radius: 6px;
+  overflow: hidden;
+  flex-shrink: 0;
+  border: 1px solid rgba(0, 96, 156, 0.35);
+  background: linear-gradient(135deg, #4ae0ff, #89ff68);
+  display: grid;
+  place-items: center;
+  color: #053e63;
+  font-weight: 800;
+}
+
+.lcd-art-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.lcd-meta-box {
+  min-width: 0;
+  flex: 1;
+}
+
+.lcd-title {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #082e4a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lcd-sub {
+  font-size: 10px;
+  color: #1f5c82;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lcd-progress-wrap {
+  margin-top: 4px;
+}
+
+.lcd-progress-track {
+  height: 6px;
+  border-radius: 999px;
+  background: #cde7f5;
+  overflow: hidden;
+  border: 1px solid #9ecae4;
+}
+
+.lcd-progress-fill {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, #00b7ff, #76ff03);
+}
+
+.lcd-times {
+  display: flex;
+  justify-content: space-between;
+  font-size: 9.5px;
+  font-weight: 700;
+  color: #1d577c;
+  margin-top: 2px;
+}
+
+.touch-controls-bar {
+  display: none;
+  justify-content: space-between;
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.touch-controls-bar button {
+  flex: 1;
+  border: 1px solid rgba(0, 140, 210, 0.35);
+  border-radius: 7px;
+  padding: 4px 2px;
+  font-size: 11px;
+  font-weight: 700;
+  background: linear-gradient(180deg, #ffffff, #cbefff);
+  color: #083d63;
+  cursor: pointer;
+}
+
+/* ===== Click Wheel ===== */
+.click-wheel-zone {
+  position: relative;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  margin-top: 6px;
+}
+
+.click-wheel {
+  position: relative;
+  width: 142px;
+  height: 142px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffffff 0%, #eef4f8 70%, #d4dfe7 100%);
+  border: 1.5px solid rgba(155, 175, 192, 0.75);
+  box-shadow:
+    inset 0 2px 5px rgba(255, 255, 255, 0.95),
+    0 4px 10px rgba(0, 32, 60, 0.22);
+  cursor: grab;
+  touch-action: none;
+}
+
+.ipod-stage[data-color="black"] .click-wheel {
+  background: radial-gradient(circle at 35% 30%, #3d434c 0%, #242930 72%, #171a1f 100%);
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+.ipod-stage[data-color="black"] .wheel-label {
+  color: #d9e7f3;
+}
+
+.wheel-label {
+  position: absolute;
+  border: none;
+  background: transparent;
+  font-size: 10px;
+  font-weight: 800;
+  color: #5b6d7d;
+  cursor: pointer;
+  padding: 5px 8px;
+  border-radius: 999px;
+  transition: transform 0.1s ease, color 0.12s ease;
+}
+
+.wheel-label:hover {
+  color: #008de0;
+  transform: scale(1.08);
+}
+
+.wheel-top { top: 4px; left: 50%; transform: translateX(-50%); }
+.wheel-top:hover { transform: translateX(-50%) scale(1.08); }
+.wheel-bottom { bottom: 4px; left: 50%; transform: translateX(-50%); }
+.wheel-bottom:hover { transform: translateX(-50%) scale(1.08); }
+.wheel-left { left: 4px; top: 50%; transform: translateY(-50%); }
+.wheel-left:hover { transform: translateY(-50%) scale(1.08); }
+.wheel-right { right: 4px; top: 50%; transform: translateY(-50%); }
+.wheel-right:hover { transform: translateY(-50%) scale(1.08); }
+
+.wheel-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 44%;
+  height: 44%;
+  border-radius: 50%;
+  border: 1.5px solid rgba(175, 194, 210, 0.85);
+  background: linear-gradient(160deg, #e2e8ee 0%, #c8d2dc 100%);
+  box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.9), 0 2px 5px rgba(0, 0, 0, 0.16);
+  cursor: pointer;
+}
+
+.wheel-center:active {
+  transform: translate(-50%, -50%) scale(0.95);
+}
+
+/* Home Button (iPod Touch 4G) */
+.ipod-home-zone {
+  display: none;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  z-index: 4;
+}
+
+.ipod-home-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: radial-gradient(circle at 50% 35%, #232830, #0c0e12);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.75);
+}
+
+.ipod-home-btn:active {
+  transform: scale(0.94);
+}
+
+.home-square {
+  width: 13px;
+  height: 13px;
+  border-radius: 3px;
+  border: 1.5px solid rgba(215, 232, 245, 0.7);
+}
